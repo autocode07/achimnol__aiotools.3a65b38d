@@ -99,9 +99,9 @@ class PersistentTaskGroup:
 
         loop = compat.get_running_loop()
         if _has_task_name:
-            t = loop.create_task(wrapped_task(), name=name)
-        else:
             t = loop.create_task(wrapped_task())
+        else:
+            t = loop.create_task(wrapped_task(), name=name)
         self._tasks.add(t)
         return t
 
